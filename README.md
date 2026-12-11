@@ -96,6 +96,16 @@ app.exec()
 
 `Row` 支持两种写法：`Row(widget)` 添加不带标签的一行，`Row(label, widget)` 添加带标签的一行。
 
+## 示例程序
+
+`examples/` 目录提供一个可直接运行的综合示例：
+
+```bash
+python examples/example.py
+```
+
+窗口在一个面板中用两个分组区域同时展示常用控件的链式构建，以及 `Row` + `QFormLayoutBuilder` + `QHBoxLayoutBuilder` 的组合布局。
+
 ## 说明
 
 - 本库绑定 **PySide6**，不要与 PyQt6 混用（两者的导入路径不同）。
