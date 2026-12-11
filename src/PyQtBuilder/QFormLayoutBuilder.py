@@ -3,7 +3,7 @@ from typing import Self
 from PySide6.QtWidgets import QFormLayout, QWidget
 
 
-class Row:
+class FormRow:
     label: str | None
     widget: QWidget
 
@@ -27,7 +27,7 @@ class QFormLayoutBuilder:
         layout: QFormLayout = QFormLayout()
         self.__layout = layout
 
-    def addRow(self, row: Row) -> Self:
+    def addRow(self, row: FormRow) -> Self:
         """
         添加一行元素
 
@@ -39,7 +39,7 @@ class QFormLayoutBuilder:
             self.__layout.addRow(row.label, row.widget)
         return self
 
-    def addRows(self, rows: list[Row]) -> Self:
+    def addRows(self, rows: list[FormRow]) -> Self:
         """
         添加多个元素
 

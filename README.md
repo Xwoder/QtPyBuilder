@@ -54,13 +54,13 @@ app.exec()
 | `QSpinBoxBuilder` | `QSpinBox` | `setValue` / `setRange` / `setPrefix` / `setSuffix` / `setSingleStep` |
 | `QPushButtonBuilder` | `QPushButton` | `setText` / `setCheckable` / `setAutoExclusive` / `setProperty` |
 | `QFontBuilder` | `QFont` | `setFamily` / `setFamilies` / `setPointSize` / `setBold` / `setItalic` / `setUnderline` |
-| `QFormLayoutBuilder` | `QFormLayout` | `addRow(Row(...))` / `addRows([...])` |
+| `QFormLayoutBuilder` | `QFormLayout` | `addRow(FormRow(...))` / `addRows([...])` |
 | `QHBoxLayoutBuilder` | `QHBoxLayout` | `addWidget` / `addWidgets` / `addLayouts` |
 
-以上类以及 `Row` 都可以直接从顶层导入：
+以上类以及 `FormRow` 都可以直接从顶层导入：
 
 ```python
-from PyQtBuilder import QLabelBuilder, QFormLayoutBuilder, Row
+from PyQtBuilder import QLabelBuilder, QFormLayoutBuilder, FormRow
 ```
 
 ## 表单布局示例
@@ -73,7 +73,7 @@ from PyQtBuilder import (
     QLineEditBuilder,
     QSpinBoxBuilder,
     QWidgetBuilder,
-    Row,
+    FormRow,
 )
 
 app = QApplication([])
@@ -83,8 +83,8 @@ age = QSpinBoxBuilder().setRange(0, 120).setValue(18).build()
 
 form = (
     QFormLayoutBuilder()
-    .addRow(Row("姓名", name))
-    .addRow(Row("年龄", age))
+    .addRow(FormRow("姓名", name))
+    .addRow(FormRow("年龄", age))
     .build()
 )
 
@@ -94,7 +94,7 @@ window.show()
 app.exec()
 ```
 
-`Row` 支持两种写法：`Row(widget)` 添加不带标签的一行，`Row(label, widget)` 添加带标签的一行。
+`FormRow` 支持两种写法：`FormRow(widget)` 添加不带标签的一行，`FormRow(label, widget)` 添加带标签的一行。
 
 ## 示例程序
 
@@ -104,7 +104,7 @@ app.exec()
 python examples/example.py
 ```
 
-窗口在一个面板中用两个分组区域同时展示常用控件的链式构建，以及 `Row` + `QFormLayoutBuilder` + `QHBoxLayoutBuilder` 的组合布局。
+窗口在一个面板中用两个分组区域同时展示常用控件的链式构建，以及 `FormRow` + `QFormLayoutBuilder` + `QHBoxLayoutBuilder` 的组合布局。
 
 ## 说明
 

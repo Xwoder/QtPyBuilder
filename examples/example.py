@@ -12,7 +12,7 @@ from PyQtBuilder import (
     QPushButtonBuilder,
     QSpinBoxBuilder,
     QWidgetBuilder,
-    Row,
+    FormRow,
 )
 
 
@@ -38,9 +38,9 @@ def build_form_section() -> QWidget:
 
     form = (
         QFormLayoutBuilder()
-        .addRow(Row("用户名", username))
-        .addRow(Row("密码", password))
-        .addRow(Row("年龄", age))
+        .addRow(FormRow("用户名", username))
+        .addRow(FormRow("密码", password))
+        .addRow(FormRow("年龄", age))
         .build()
     )
 
