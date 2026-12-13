@@ -2,7 +2,7 @@ from typing import Any, Self
 
 from PySide6.QtWidgets import QPushButton
 
-from PyQtBuilder.QWidgetBuilder import QWidgetBuilder
+from QtPyBuilder.QWidgetBuilder import QWidgetBuilder
 
 
 # noinspection PyTypeChecker

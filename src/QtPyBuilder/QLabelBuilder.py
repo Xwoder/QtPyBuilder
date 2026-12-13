@@ -3,7 +3,7 @@ from typing import Self
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QLabel
 
-from PyQtBuilder.QWidgetBuilder import QWidgetBuilder
+from QtPyBuilder.QWidgetBuilder import QWidgetBuilder
 
 
 # noinspection PyTypeChecker

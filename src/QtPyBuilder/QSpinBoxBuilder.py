@@ -2,7 +2,7 @@ from typing import Self
 
 from PySide6.QtWidgets import QSpinBox
 
-from PyQtBuilder.QWidgetBuilder import QWidgetBuilder
+from QtPyBuilder.QWidgetBuilder import QWidgetBuilder
 
 
 # noinspection PyTypeChecker

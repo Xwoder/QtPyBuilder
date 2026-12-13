@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from PyQtBuilder import (
+from QtPyBuilder import (
     FormRow,
     QComboBoxBuilder,
     QFontBuilder,
@@ -135,7 +135,7 @@ def create_section(number: str, title: str, content: QWidget) -> QFrame:
 def build_window() -> QWidget:
     window = QWidgetBuilder().build()
     window.setObjectName("window")
-    window.setWindowTitle("PyQtBuilder 示例")
+    window.setWindowTitle("QtPyBuilder 示例")
     window.setStyleSheet(STYLE)
     outer = QVBoxLayout(window)
     outer.setContentsMargins(24, 24, 24, 24)
@@ -147,7 +147,7 @@ def build_window() -> QWidget:
     row.setContentsMargins(24, 20, 24, 20)
     text = QVBoxLayout()
     font = QFontBuilder().setBold(True).build()
-    title = QLabelBuilder().setText("PyQtBuilder").setFont(font).build()
+    title = QLabelBuilder().setText("QtPyBuilder").setFont(font).build()
     title.setObjectName("title")
     text.addWidget(title)
     text.addWidget(QLabel("链式构建示例 · 基础控件与表单布局", objectName="subtitle"))

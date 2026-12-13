@@ -1,29 +1,33 @@
-# PyQtBuilder
+# QtPyBuilder
 
-基于 **PySide6** 的链式 Qt 控件构建器工具库。用流式调用创建 `QWidget`、`QLabel`、`QLineEdit`、`QComboBox`、`QSpinBox`、`QPushButton`、`QFont` 以及常用布局，最后通过 `build()` 取出原生 Qt 对象。
+QtPyBuilder 是一个面向 Python 的链式 Qt 控件构建库。用流式调用创建 `QWidget`、`QLabel`、`QLineEdit`、`QComboBox`、`QSpinBox`、`QPushButton`、`QFont` 以及常用布局，最后通过 `build()` 取出原生 Qt 对象。
 
-> 发行包名是 `PyQtBuilder`（不区分大小写，规范化后为 `pyqtbuilder`），导入包名是 `PyQtBuilder`（区分大小写）。
+> 项目目标是同时支持 PyQt 和 PySide。目前仅支持 **PySide6**，尚未适配 PyQt。
 
 ## 安装
 
-要求 Python 3.11 及以上，依赖 PySide 6.12.1 及以上。
+需要 Python 3.11 及以上版本和 PySide6 6.12.1 及以上版本。
+
+安装和导入都使用 `QtPyBuilder`，导入时请注意大小写。
 
 ```bash
-uv add PyQtBuilder
+uv add QtPyBuilder
 ```
 
 或使用 pip：
 
 ```bash
-pip install PyQtBuilder
+pip install QtPyBuilder
 ```
 
 ## 快速开始
 
+创建控件前，先创建一个 `QApplication` 实例。
+
 ```python
 from PySide6.QtWidgets import QApplication
 
-from PyQtBuilder import QFontBuilder, QLabelBuilder
+from QtPyBuilder import QFontBuilder, QLabelBuilder
 
 app = QApplication([])
 
@@ -31,7 +35,7 @@ font = QFontBuilder().setFamily("PingFang SC").setPointSize(14).setBold(True).bu
 
 label = (
     QLabelBuilder()
-    .setText("Hello, PyQtBuilder!")
+    .setText("Hello, QtPyBuilder!")
     .setFont(font)
     .setStyleSheet("color: #2c3e50;")
     .build()
@@ -60,7 +64,7 @@ app.exec()
 以上类以及 `FormRow` 都可以直接从顶层导入：
 
 ```python
-from PyQtBuilder import QLabelBuilder, QFormLayoutBuilder, FormRow
+from QtPyBuilder import QLabelBuilder, QFormLayoutBuilder, FormRow
 ```
 
 ## 表单布局示例
@@ -68,7 +72,7 @@ from PyQtBuilder import QLabelBuilder, QFormLayoutBuilder, FormRow
 ```python
 from PySide6.QtWidgets import QApplication
 
-from PyQtBuilder import (
+from QtPyBuilder import (
     QFormLayoutBuilder,
     QLineEditBuilder,
     QSpinBoxBuilder,
@@ -105,12 +109,6 @@ python examples/example.py
 ```
 
 窗口在一个面板中用两个分组区域同时展示常用控件的链式构建，以及 `FormRow` + `QFormLayoutBuilder` + `QHBoxLayoutBuilder` 的组合布局。
-
-## 说明
-
-- 本库绑定 **PySide6**，不要与 PyQt6 混用（两者的导入路径不同）。
-- 创建控件前需要先创建 `QApplication`。
-- 导入包名区分大小写，请使用 `PyQtBuilder`，而不是 `pyqtbuilder`。
 
 ## 本地开发
 
